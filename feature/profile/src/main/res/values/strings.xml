@@ -5,7 +5,10 @@
     <string name="profile_name_hint">Shown in greetings on this phone only.</string>
     <string name="profile_edit_name">Edit name</string>
     <string name="profile_name_label">Name</string>
-    <string name="profile_name_too_long">Use %1$d characters or fewer.</string>
+    <plurals name="profile_name_too_long">
+        <item quantity="one">Use %1$d character or fewer.</item>
+        <item quantity="other">Use %1$d characters or fewer.</item>
+    </plurals>
     <string name="profile_save">Save</string>
     <string name="profile_cancel">Cancel</string>
     <string name="profile_appearance">Appearance</string>

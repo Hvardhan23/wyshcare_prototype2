@@ -32,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -271,7 +272,10 @@ private fun EditNameDialog(
                 singleLine = true,
                 isError = tooLong,
                 supportingText = if (tooLong) {
-                    { Text(stringResource(R.string.profile_name_too_long, UserPreferences.MAX_DISPLAY_NAME_LENGTH)) }
+                    {
+                        val max = UserPreferences.MAX_DISPLAY_NAME_LENGTH
+                        Text(pluralStringResource(R.plurals.profile_name_too_long, max, max))
+                    }
                 } else {
                     null
                 },

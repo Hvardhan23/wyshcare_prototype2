@@ -28,18 +28,24 @@ WyshCare Mobile uses **Clean Architecture** with **MVVM** in the presentation la
 
 | Module | Type | Responsibility | May depend on |
 |---|---|---|---|
-| `app` | Android application | `Application`, `MainActivity`, navigation host, Hilt entry point | all `core:*` (and later `feature:*`) |
-| `core:model` | Kotlin/JVM | Domain models (for example `ReadingSource`) | nothing |
+| `app` | Android application | `Application`, `MainActivity`, adaptive navigation, theme selection, Hilt entry point | all `core:*` and `feature:*` |
+| `feature:dashboard` | Android library | Home: connection status, latest reading per vital type | `core:domain`, `core:model`, `core:ui`, `core:designsystem` |
+| `feature:devices` | Android library | Paired watches, forget device | same as above |
+| `feature:history` | Android library | Stored readings by day, filter by type | same as above |
+| `feature:profile` | Android library | Name, theme, units, privacy and disclaimer | same as above |
+| `core:model` | Kotlin/JVM | Domain models (`VitalType`, `VitalReading`, `ReadingSource`, `Device`, …) | nothing |
 | `core:domain` | Kotlin/JVM | Use cases, repository interfaces | `core:model` |
-| `core:data` | Android library | Repository implementations, DataStore | `core:domain`, `core:database`, `core:ble` |
-| `core:database` | Android library | Room database, entities, DAOs, migrations | `core:model` |
-| `core:ble` | Android library | Scanning, connection state machine, GATT queue, device profiles | `core:model` |
-| `core:designsystem` | Android library | Compose theme and shared components | Compose only |
+| `core:data` | Android library | Repository implementations, DataStore, Hilt bindings | `core:domain`, `core:database` (`core:ble` from Phase 2) |
+| `core:database` | Android library | Room database, entities, DAOs, migrations | Room only |
+| `core:ble` | Android library | Scanning, connection state machine, GATT queue, device profiles (Phase 2) | `core:model` |
+| `core:ui` | Android library | Health-aware shared UI: vital labels, formatting, metric/reading/connection components | `core:designsystem`, `core:model` |
+| `core:designsystem` | Android library | Theme tokens and generic components | Compose only |
+| `core:testing` | Kotlin/JVM | Fake repositories, `MainDispatcherRule` (test-only) | `core:domain` |
 
 Rules:
 
 - `core:model` and `core:domain` are plain Kotlin modules, so nothing in them can import Android.
-- Feature modules (added from Phase 1) depend on `core:domain`, `core:model` and `core:designsystem`, never on `core:database` or `core:ble` directly.
+- Feature modules depend on `core:domain`, `core:model`, `core:ui` and `core:designsystem` (enforced by the `wyshcare.android.feature` convention plugin), never on `core:data`, `core:database` or `core:ble`.
 - Feature modules never depend on each other. `app` wires navigation between them.
 - A module is added only when real code needs it.
 
@@ -61,7 +67,8 @@ Rules:
 
 - Room stores health readings, devices and alerts. Schemas are exported and every migration is tested.
 - DataStore (Preferences) stores user settings.
-- Repositories map between persistence/BLE models and domain models. Room entities never leave `core:database`.
+- Repositories map between persistence/BLE models and domain models. Room entities are used only by `core:database` and `core:data` and never reach the domain or UI.
+- Rows that cannot be trusted (unknown type or source, sensor row without a device, impossible value) are skipped when mapping, not shown.
 - No network or cloud layer exists. Adding one needs an approved design.
 
 ## BLE
@@ -73,7 +80,7 @@ See [BLE_INTEGRATION_PLAN.md](BLE_INTEGRATION_PLAN.md). In short: native Android
 - Hilt, with KSP for annotation processing.
 - `@HiltAndroidApp` on `WyshCareApplication`, `@AndroidEntryPoint` on activities.
 - Each module provides its own bindings in a `di` package (`@Module @InstallIn(SingletonComponent::class)`).
-- Coroutine dispatchers are injected (with qualifiers), never hardcoded, so tests can replace them.
+- Room and DataStore already do their I/O off the main thread, so no dispatchers are injected yet. Code that does its own blocking work (the BLE layer, from Phase 2) gets dispatchers injected with qualifiers, so tests can replace them.
 
 ## Concurrency
 
@@ -99,7 +106,7 @@ See [BLE_INTEGRATION_PLAN.md](BLE_INTEGRATION_PLAN.md). In short: native Android
 | Java / JVM target | 17 |
 | Build JDK | Android Studio bundled JetBrains Runtime (25.0.4) |
 
-Versions live in `gradle/libs.versions.toml`. SDK levels are in the catalog's `[versions]` table, so every module uses the same values. Once there are enough modules that the repeated build settings become a maintenance cost, they will move into convention plugins in `build-logic/`.
+Versions live in `gradle/libs.versions.toml`, including the SDK levels. Shared module configuration lives in convention plugins in `build-logic/` (`wyshcare.android.application`, `.library`, `.library.compose`, `.feature`, `.hilt`, `wyshcare.jvm.library`), so each module's build file only declares its namespace and its own dependencies.
 
 ## Naming conventions
 

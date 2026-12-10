@@ -12,7 +12,7 @@ This plan sets out the phases for building WyshCare Mobile. Each phase ends with
 
 ## Phases
 
-### Phase 0: Project foundation ✅ (this phase)
+### Phase 0: Project foundation ✅
 
 - Toolchain installed (Android Studio, SDK, bundled JDK).
 - Gradle multi-module skeleton: `app`, `core:model`, `core:domain`, `core:data`, `core:database`, `core:ble`, `core:designsystem`.
@@ -33,15 +33,26 @@ This plan sets out the phases for building WyshCare Mobile. Each phase ends with
 | ktlint/detekt deferred | Keep Phase 0 minimal. Android Lint runs as part of `gradlew build`. | Phase 1 |
 | No launcher icon | Brand assets not yet provided (lint warning `MissingApplicationIcon`) | Brand assets arrive |
 
-### Phase 1: Application foundation
+### Phase 1: Application foundation ✅ (awaiting review)
 
-- Navigation (Navigation Compose) with a placeholder for each top-level destination.
-- Design system: colours, typography, spacing, and shared components (including a "SIMULATED" badge).
-- Domain models for vital readings, devices and user profile, each with a `ReadingSource` and timestamp.
-- Room schema v1 (with exported schemas and migration tests) and DataStore preferences.
-- Code-quality tooling: ktlint (via Spotless) and detekt.
-- Shared Gradle conventions (`build-logic`) when the first `feature/*` modules are added.
-- **Exit criteria:** navigable app shell, persisted preferences, Room DAO tests passing.
+Delivered:
+
+- `build-logic` convention plugins. New modules: `core:ui`, `core:testing`, `feature:dashboard`, `feature:devices`, `feature:history`, `feature:profile`.
+- Design system (`core:designsystem`): dark-first Material 3 theme with a light theme, colour, typography, spacing and shape tokens, icons, cards, `SimulatedBadge`, status pill, and loading, empty and error states.
+- Shared health UI (`core:ui`): vital labels, icons and units, locale-aware formatting, `MetricCard`, `ReadingListItem`, `ConnectionStatusCard`.
+- Domain: `VitalType` (heart rate, SpO₂, body temperature, steps; **no blood pressure**), `VitalReading` with `ReadingSource`, `Device`, `ConnectionState`, `UserPreferences`, repository interfaces and use cases.
+- Data: Room schema v1 (exported to `core/database/schemas`), DataStore preferences, Hilt bindings, and a placeholder connection repository that always reports *Disconnected* (no BLE yet).
+- Screens: Home dashboard, Devices, History, Profile/Settings. Adaptive navigation shows a bottom bar on phones and a navigation rail on wide screens.
+- 69 JVM tests, including Robolectric Compose UI tests.
+
+Not done in Phase 1:
+
+| Item | Reason | When |
+|---|---|---|
+| ktlint/detekt | Not in the approved Phase 1 scope, and avoids extra dependencies. Android Lint runs in `gradlew build`. | Decide before Phase 2 |
+| Migration tests | Only schema v1 exists, so there is nothing to migrate. | With the first schema change |
+| Instrumented (on-device) tests | All UI tests run on the JVM with Robolectric, so no device is needed. | Phase 2 (permissions, BLE) |
+| Writing readings | Nothing writes readings yet. BLE arrives in Phase 2 and a debug-only simulated source with it. | Phase 2 |
 
 ### Phase 2: BLE core (blocked on the device specification for real-device work)
 

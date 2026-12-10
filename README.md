@@ -2,7 +2,7 @@
 
 An Android companion app for the WyshCare smartwatch. It pairs with the watch over Bluetooth Low Energy (BLE), shows live vital signs, stores health history on the device, and raises alerts.
 
-> **Status: Phase 0 (project foundation).** The project builds, and the module structure, tooling and documentation are in place. The app does not yet connect to a device, take measurements, or show any health values.
+> **Status: Phase 1 (application foundation).** The app has Home, Devices, History and Profile screens, a dark-first design system, local storage (Room and DataStore) and dependency injection. It does **not** connect to a watch yet, because BLE arrives in Phase 2. It never shows invented values: with no watch connected, every metric reads "No reading yet".
 
 ## Planned capabilities
 
@@ -41,17 +41,24 @@ All versions are listed in [`gradle/libs.versions.toml`](gradle/libs.versions.to
 ## Module layout
 
 ```
-app/                  Application entry point, activity, navigation host, DI wiring
+app/                  Application entry point, adaptive navigation, theme, DI wiring
+feature/dashboard/    Home: connection status and latest readings
+feature/devices/      Paired watches
+feature/history/      Stored readings by day
+feature/profile/      Name, theme, units, privacy and disclaimer
 core/model/           Pure Kotlin domain models (no Android)
 core/domain/          Pure Kotlin use cases and repository interfaces
-core/data/            Repository implementations (Room + DataStore + BLE)
-core/database/        Room database, entities, DAOs, migrations
-core/ble/             BLE scanning, connection, GATT operations, device profiles
-core/designsystem/    Compose theme and shared UI components
+core/data/            Repository implementations (Room + DataStore)
+core/database/        Room database, entities, DAOs, exported schemas
+core/ble/             BLE layer (Phase 2)
+core/ui/              Shared health UI (metric card, reading row, formatting)
+core/designsystem/    Theme tokens and generic components
+core/testing/         Test fakes and rules
+build-logic/          Gradle convention plugins
 docs/                 Project documentation
 ```
 
-Feature modules (`feature/*`) are added when the first feature is built. See [docs/SOFTWARE_ARCHITECTURE.md](docs/SOFTWARE_ARCHITECTURE.md).
+See [docs/SOFTWARE_ARCHITECTURE.md](docs/SOFTWARE_ARCHITECTURE.md).
 
 ## Getting started
 

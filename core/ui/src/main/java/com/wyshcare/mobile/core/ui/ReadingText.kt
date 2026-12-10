@@ -8,10 +8,13 @@ import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
 
+/** The UI locale, read from the observable configuration so text updates on language change. */
 @Composable
 @ReadOnlyComposable
-internal fun currentLocale(): Locale =
-    LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+fun currentLocale(): Locale {
+    val locales = LocalConfiguration.current.locales
+    return if (locales.isEmpty) Locale.ROOT else locales[0]
+}
 
 /** "Today, 14:05", "Yesterday, 09:12" or a full date and time. */
 @Composable

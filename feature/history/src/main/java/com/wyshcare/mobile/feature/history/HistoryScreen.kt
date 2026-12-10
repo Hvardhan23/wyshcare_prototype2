@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -33,10 +32,10 @@ import com.wyshcare.mobile.core.model.TemperatureUnit
 import com.wyshcare.mobile.core.model.VitalType
 import com.wyshcare.mobile.core.ui.ReadingListItem
 import com.wyshcare.mobile.core.ui.ReadingTimeFormatter
+import com.wyshcare.mobile.core.ui.currentLocale
 import com.wyshcare.mobile.core.ui.labelRes
 import com.wyshcare.mobile.core.ui.shortLabelRes
 import java.time.ZoneId
-import java.util.Locale
 
 @Composable
 internal fun HistoryRoute(viewModel: HistoryViewModel = hiltViewModel()) {
@@ -60,7 +59,7 @@ internal fun HistoryScreen(
     zone: ZoneId = ZoneId.systemDefault(),
 ) {
     val spacing = WyshCareTheme.spacing
-    val locale = LocalConfiguration.current.locales[0] ?: Locale.getDefault()
+    val locale = currentLocale()
 
     ResponsiveContent(modifier) {
         LazyColumn(

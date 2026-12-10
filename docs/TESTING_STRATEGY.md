@@ -10,8 +10,8 @@
 
 | Level | Where | Tools | What it covers |
 |---|---|---|---|
-| Unit (pure Kotlin) | `core:model`, `core:domain` `src/test` | JUnit 4, kotlinx-coroutines-test, Turbine, MockK | Models, use cases, validation rules |
-| Unit (Android libraries) | `core:data`, `core:ble`, `core:database` `src/test` | JUnit 4, Robolectric, MockK, Turbine | Repositories, BLE parsers, state machine, GATT queue |
+| Unit (pure Kotlin) | `core:model`, `core:domain` `src/test` | JUnit 4, kotlinx-coroutines-test, Turbine, fakes from `core:testing` | Models, use cases, validation rules |
+| Unit (Android libraries) | `core:data`, `core:ble`, `core:database` `src/test` | JUnit 4, Robolectric, Turbine | Repositories, BLE parsers, state machine, GATT queue |
 | ViewModel | feature modules `src/test` | JUnit 4, coroutines-test, Turbine, fakes | `UiState` changes for each event |
 | Database | `core:database` | Room in-memory DB (Robolectric or instrumented), `room-testing` | DAOs, queries, **every migration** |
 | Compose UI | `app` / features `src/androidTest` | Compose UI test (`ui-test-junit4`) | Screen behaviour, accessibility labels, the simulated-value badge |
@@ -21,7 +21,7 @@
 ## Conventions
 
 - Test names describe behaviour, using backtick names such as `` `sensor source rejects blank device id` ``.
-- Prefer **fakes** (for example `FakeBleClient`, `FakeReadingRepository`) over mocks. Use MockK only where a fake would be excessive. Shared fakes move to a `core:testing` module when two or more modules need them.
+- Use **fakes**, not mocks: in-memory repository fakes live in `core:testing` (`FakeVitalReadingRepository`, `FakeDeviceRepository`, …) and can be made to fail on demand to test error states. No mocking library is used. Add one only if a fake would be excessive.
 - Inject coroutine dispatchers so tests can use `StandardTestDispatcher` / `runTest`.
 - No test depends on real time, real Bluetooth or network.
 - Every bug fix comes with a test that reproduces the bug.
@@ -67,6 +67,6 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 | Phase | Gate |
 |---|---|
 | Phase 0 | `gradlew build` passes |
-| Phase 1 | Add ktlint (Spotless) and detekt to the gate |
+| Phase 1 | `gradlew build` passes, including Robolectric Compose UI tests and lint with 0 errors. ktlint/detekt are deferred; decide before Phase 2. |
 | Phase 2 onwards | Parser and state-machine tests required for every BLE change |
 | Later | Coverage reporting (Kover/JaCoCo). Target set per module, with domain and BLE parsing held to the highest bar |
