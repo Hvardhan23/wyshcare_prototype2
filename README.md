@@ -98,5 +98,3 @@ Gradle finds the SDK through `ANDROID_HOME` or a git-ignored `local.properties` 
 ## Disclaimer
 
 WyshCare Mobile is under development and is not a medical device. Its readings must not be used for diagnosis or treatment.
-
-# wyshcare_prototype2
