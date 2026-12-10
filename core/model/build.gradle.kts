@@ -1,22 +1,5 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.wyshcare.jvm.library)
 }
 
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
-    }
-}
-
-dependencies {
-    // Pure Kotlin: no Android dependencies allowed in this module.
-    testImplementation(libs.junit4)
-    testImplementation(libs.kotlinx.coroutines.test)
-}
+// Pure Kotlin: no dependencies. Every other module may depend on this one.
