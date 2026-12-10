@@ -74,7 +74,12 @@ fun ConnectionStatusCard(
                 Icon(
                     painter = painterResource(WyshCareIcons.Bluetooth),
                     contentDescription = null,
-                    tint = connectionColor(state),
+                    // Status colour for active states; a legible neutral when disconnected.
+                    tint = if (state == ConnectionState.Disconnected) {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    } else {
+                        connectionColor(state)
+                    },
                     modifier = Modifier.size(22.dp),
                 )
             }
