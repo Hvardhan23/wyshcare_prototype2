@@ -1,0 +1,88 @@
+# Development Plan
+
+This plan sets out the phases for building WyshCare Mobile. Each phase ends with a review, and the next phase starts only after approval.
+
+## Guiding constraints
+
+- Modular, but only as many modules as the current phase needs.
+- No health measurement algorithms until it's agreed where they run (watch firmware or app) and how they are validated.
+- No invented BLE UUIDs, characteristics, data formats or sensor capabilities.
+- Simulated readings are always labelled as simulated.
+- No cloud infrastructure.
+
+## Phases
+
+### Phase 0: Project foundation ✅ (this phase)
+
+- Toolchain installed (Android Studio, SDK, bundled JDK).
+- Gradle multi-module skeleton: `app`, `core:model`, `core:domain`, `core:data`, `core:database`, `core:ble`, `core:designsystem`.
+- Version catalog with the latest stable versions at setup time.
+- Hilt + KSP wired into `app`. Room + KSP wired into `core:database`.
+- Privacy defaults: Android backup and device transfer disabled.
+- `ReadingSource` model that separates sensor readings from simulated ones.
+- Documentation, Git repository, `.gitignore` / `.gitattributes` / `.editorconfig`.
+- **Exit criteria:** `gradlew build` passes (compile, unit tests, lint), and the initial commit is made.
+
+### Phase 1: Application foundation
+
+- Navigation (Navigation Compose) with a placeholder for each top-level destination.
+- Design system: colours, typography, spacing, and shared components (including a "SIMULATED" badge).
+- Domain models for vital readings, devices and user profile, each with a `ReadingSource` and timestamp.
+- Room schema v1 (with exported schemas and migration tests) and DataStore preferences.
+- Code-quality tooling: ktlint (via Spotless) and detekt.
+- Shared Gradle conventions (`build-logic`) when the first `feature/*` modules are added.
+- **Exit criteria:** navigable app shell, persisted preferences, Room DAO tests passing.
+
+### Phase 2: BLE core (blocked on the device specification for real-device work)
+
+- Runtime permission flow for API 26–30 and API 31+.
+- Bluetooth state monitoring (adapter on/off, location services on API ≤ 30).
+- Scanning with filters, connecting, a connection state machine, a queue that runs one GATT operation at a time, MTU negotiation, reconnect with backoff.
+- `DeviceProfile` abstraction. A profile is implemented only for a specification that has been verified.
+- Simulated device (debug builds only, labelled as simulated) so UI work can continue without hardware.
+- **Exit criteria:** connect, disconnect and reconnect reliably on a physical phone, with unit tests for the state machine and parsers.
+
+### Phase 3: Live monitoring
+
+- Dashboard showing live values only for capabilities the connected device reports.
+- Foreground service (`connectedDevice` type) for continuous monitoring.
+- Readings persisted with their source and timestamps.
+
+### Phase 4: Health history and analytics
+
+- History views, aggregations (min/max/average per period) and charts.
+- Data retention policy (WorkManager).
+
+### Phase 5: Notifications and alerts
+
+- Notification channels, a threshold engine, and alert history.
+- Thresholds must come from a documented clinical source approved by WyshCare. No defaults are invented.
+
+### Phase 6: Device and user management
+
+- Multiple paired devices, rename and forget a device, user profile, settings.
+
+### Phase 7: Hardening and release readiness
+
+- Testing on real devices across Android versions and manufacturers.
+- Battery, long-session and reconnect testing. Accessibility review.
+- Release build, R8 verification, signing setup (keys never committed).
+- Decide whether to encrypt the database (for example SQLCipher).
+
+## Open items (needed from WyshCare)
+
+| # | Item | Blocks |
+|---|---|---|
+| 1 | Verified BLE GATT specification for the watch: services, characteristics, properties, byte layouts, units, sampling rates, pairing/bonding method | Phase 2 work against the real device |
+| 2 | Confirmed sensor list for the watch hardware (for example, is a body-temperature sensor or an accelerometer present?) | Phases 2–3 |
+| 3 | Where heart-rate and SpO₂ values are computed: watch firmware or app | Phases 2–3 |
+| 4 | Alert thresholds and their clinical source | Phase 5 |
+| 5 | Regulatory position (wellness product or medical device) | Wording of readings and alerts, validation effort |
+| 6 | Final application ID (currently `com.wyshcare.mobile`) and brand assets | Release |
+
+## Hardware notes
+
+- The **MAX30102** is an optical pulse-oximetry and heart-rate sensor module. It provides raw optical (PPG) samples. Heart rate and SpO₂ have to be calculated from them by an algorithm, which needs calibration and validation.
+- The MAX30102 **does not measure blood pressure**. Blood pressure stays unsupported unless validated BP measurement hardware is added.
+- The MAX30102's on-chip temperature sensor measures the **chip's own temperature**, not body temperature. Showing body temperature needs a dedicated, validated sensor.
+- Check all of the above against the manufacturer's datasheet and the actual watch hardware before relying on it.

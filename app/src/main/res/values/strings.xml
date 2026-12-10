@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">WyshCare</string>
+    <string name="foundation_status">Project foundation build. No device is connected and no health readings are shown.</string>
+</resources>

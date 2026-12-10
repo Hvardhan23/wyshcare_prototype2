@@ -1,0 +1,4 @@
+<resources>
+    <!-- Window theme only; all in-app styling comes from WyshCareTheme (Compose). -->
+    <style name="Theme.WyshCare" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>
