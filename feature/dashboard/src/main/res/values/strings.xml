@@ -1,0 +1,10 @@
+<resources>
+    <string name="dashboard_title">Home</string>
+    <string name="dashboard_greeting_named">Welcome back, %1$s</string>
+    <string name="dashboard_greeting">Welcome to WyshCare</string>
+    <string name="dashboard_latest_readings">Latest readings</string>
+    <string name="dashboard_about_readings_title">About these readings</string>
+    <string name="dashboard_about_readings_body">Values appear only when they are received from your watch and are never estimated. Simulated values used for testing are always marked SIMULATED. WyshCare is not a medical device and must not be used for diagnosis or treatment.</string>
+    <string name="dashboard_error_title">Couldn\'t load your dashboard</string>
+    <string name="dashboard_error_message">Something went wrong while reading data stored on this device.</string>
+</resources>

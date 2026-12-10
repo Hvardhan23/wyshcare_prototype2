@@ -1,4 +1,7 @@
 <resources>
-    <!-- Window theme only; all in-app styling comes from WyshCareTheme (Compose). -->
-    <style name="Theme.WyshCare" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Window theme only; all in-app styling comes from WyshCareTheme (Compose).
+         Dark window background avoids a white flash before the first frame (dark-first app). -->
+    <style name="Theme.WyshCare" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/wyshcare_window_background</item>
+    </style>
 </resources>

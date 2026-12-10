@@ -1,0 +1,25 @@
+<resources>
+    <string name="profile_title">Profile</string>
+    <string name="profile_subtitle">Settings and about</string>
+    <string name="profile_add_name">Add your name</string>
+    <string name="profile_name_hint">Shown in greetings on this phone only.</string>
+    <string name="profile_edit_name">Edit name</string>
+    <string name="profile_name_label">Name</string>
+    <string name="profile_name_too_long">Use %1$d characters or fewer.</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_cancel">Cancel</string>
+    <string name="profile_appearance">Appearance</string>
+    <string name="profile_theme_dark">Dark</string>
+    <string name="profile_theme_light">Light</string>
+    <string name="profile_theme_system">System</string>
+    <string name="profile_units">Units</string>
+    <string name="profile_temperature_unit">Temperature</string>
+    <string name="profile_about">About</string>
+    <string name="profile_version">Version %1$s</string>
+    <string name="profile_privacy_title">Your data stays on this phone</string>
+    <string name="profile_privacy_body">Health readings and settings are stored only on this device. They are not uploaded and are excluded from Android backups.</string>
+    <string name="profile_disclaimer_title">Not a medical device</string>
+    <string name="profile_disclaimer_body">WyshCare is not a medical device. Its readings must not be used for diagnosis or treatment. Blood pressure is not measured.</string>
+    <string name="profile_error_title">Couldn\'t load your settings</string>
+    <string name="profile_error_message">Something went wrong while reading settings stored on this device.</string>
+</resources>
