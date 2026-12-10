@@ -23,6 +23,16 @@ This plan sets out the phases for building WyshCare Mobile. Each phase ends with
 - Documentation, Git repository, `.gitignore` / `.gitattributes` / `.editorconfig`.
 - **Exit criteria:** `gradlew build` passes (compile, unit tests, lint), and the initial commit is made.
 
+**Version decisions made during Phase 0 (2026-12-10):**
+
+| Decision | Reason | Revisit when |
+|---|---|---|
+| Kotlin **2.4.21** instead of 2.5.0 | Hilt 2.61 fails with Kotlin 2.5 metadata ("maximum supported version is 2.4.0") | A Hilt release supports Kotlin 2.5 |
+| compileSdk **37.2** (targetSdk stays 37) | Compose BOM 2026.12.00 (Compose 1.13.1) requires compileSdk 37.1 or newer | Each Compose BOM upgrade |
+| Room **2.8.5** instead of Room 3.0.3 | Room 3 is a new major version (package `androidx.room3`). 2.8.x is the mature stable line. | Phase 1 schema design |
+| ktlint/detekt deferred | Keep Phase 0 minimal. Android Lint runs as part of `gradlew build`. | Phase 1 |
+| No launcher icon | Brand assets not yet provided (lint warning `MissingApplicationIcon`) | Brand assets arrive |
+
 ### Phase 1: Application foundation
 
 - Navigation (Navigation Compose) with a placeholder for each top-level destination.

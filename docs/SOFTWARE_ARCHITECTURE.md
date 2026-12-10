@@ -94,10 +94,10 @@ See [BLE_INTEGRATION_PLAN.md](BLE_INTEGRATION_PLAN.md). In short: native Android
 |---|---|
 | Build system | Gradle 9.9.3 (wrapper), Kotlin DSL |
 | Android Gradle Plugin | 9.5.3 (built-in Kotlin support, so no `kotlin-android` plugin) |
-| Kotlin | 2.5.0, Compose compiler plugin |
-| minSdk / compileSdk / targetSdk | 26 / 37 / 37 |
+| Kotlin | 2.4.21, Compose compiler plugin (2.5.0 not yet supported by Hilt; see the development plan) |
+| minSdk / compileSdk / targetSdk | 26 / 37.2 / 37 |
 | Java / JVM target | 17 |
-| Build JDK | Android Studio bundled JetBrains Runtime |
+| Build JDK | Android Studio bundled JetBrains Runtime (25.0.4) |
 
 Versions live in `gradle/libs.versions.toml`. SDK levels are in the catalog's `[versions]` table, so every module uses the same values. Once there are enough modules that the repeated build settings become a maintenance cost, they will move into convention plugins in `build-logic/`.
 

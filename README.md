@@ -22,7 +22,7 @@ No cloud infrastructure is used. All data stays on the phone, and Android backup
 
 ## Technology
 
-- Kotlin 2.5, Jetpack Compose (Material 3)
+- Kotlin 2.4.21, Jetpack Compose (Material 3)
 - Clean Architecture + MVVM, multi-module Gradle build (Kotlin DSL, version catalog)
 - Hilt (dependency injection) with KSP
 - Room (health data) and DataStore (preferences)
@@ -32,7 +32,8 @@ No cloud infrastructure is used. All data stays on the phone, and Android backup
 | SDK setting | Value |
 |---|---|
 | minSdk | 26 (Android 8.0) |
-| compileSdk / targetSdk | 37 |
+| compileSdk | 37.2 (37 with minor API level 2, required by Compose 1.13) |
+| targetSdk | 37 |
 | Java / Kotlin JVM target | 17 |
 
 All versions are listed in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
@@ -57,7 +58,7 @@ Feature modules (`feature/*`) are added when the first feature is built. See [do
 ### Requirements
 
 - Android Studio 2026.2.3 or newer. Its bundled JDK (JetBrains Runtime) is used for builds.
-- Android SDK Platform 37, Build-Tools 36.0.0 or newer, and Platform-Tools.
+- Android SDK Platform 37.2, Build-Tools 36.0.0 or newer, and Platform-Tools. If the 37.2 platform is missing, Gradle downloads it, as long as the SDK licences are accepted.
 - A physical Android phone with Bluetooth for BLE work. The emulator cannot test real BLE.
 
 ### Build

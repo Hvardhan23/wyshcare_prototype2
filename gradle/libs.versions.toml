@@ -3,7 +3,8 @@
 
 [versions]
 agp = "9.5.3"
-kotlin = "2.5.0"
+# 2.5.0 is newer, but Hilt 2.61 only supports Kotlin metadata up to 2.4 (see docs/DEVELOPMENT_PLAN.md).
+kotlin = "2.4.21"
 ksp = "2.3.15"
 hilt = "2.61"
 
