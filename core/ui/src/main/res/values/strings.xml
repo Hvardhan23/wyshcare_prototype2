@@ -1,0 +1,36 @@
+<resources>
+    <!-- Vital names -->
+    <string name="ui_vital_heart_rate">Heart rate</string>
+    <string name="ui_vital_spo2">Blood oxygen (SpO₂)</string>
+    <string name="ui_vital_spo2_short">SpO₂</string>
+    <string name="ui_vital_body_temperature">Temperature</string>
+    <string name="ui_vital_steps">Activity</string>
+
+    <!-- Units -->
+    <string name="ui_unit_bpm">bpm</string>
+    <string name="ui_unit_percent">%</string>
+    <string name="ui_unit_celsius">°C</string>
+    <string name="ui_unit_fahrenheit">°F</string>
+    <string name="ui_unit_steps">steps</string>
+
+    <!-- Metric card -->
+    <string name="ui_no_reading_value">--</string>
+    <string name="ui_no_reading_yet">No reading yet</string>
+    <string name="ui_no_reading_content_description">%1$s: no reading yet</string>
+    <string name="ui_reading_content_description">%1$s: %2$s %3$s, %4$s</string>
+    <string name="ui_reading_simulated_suffix">, simulated value</string>
+
+    <!-- Time -->
+    <string name="ui_time_today">Today, %1$s</string>
+    <string name="ui_time_yesterday">Yesterday, %1$s</string>
+
+    <!-- Connection -->
+    <string name="ui_connection_disconnected">Disconnected</string>
+    <string name="ui_connection_connecting">Connecting</string>
+    <string name="ui_connection_connected">Connected</string>
+    <string name="ui_connection_disconnected_title">No watch connected</string>
+    <string name="ui_connection_disconnected_message">Live readings appear here once a WyshCare watch is paired and connected. Watch pairing is not available in this version yet.</string>
+    <string name="ui_connection_connecting_title">Connecting to your watch</string>
+    <string name="ui_connection_connected_title">Watch connected</string>
+    <string name="ui_manage_devices">Manage devices</string>
+</resources>

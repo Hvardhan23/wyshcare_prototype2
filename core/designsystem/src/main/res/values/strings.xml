@@ -1,0 +1,6 @@
+<resources>
+    <string name="wc_simulated_badge">SIMULATED</string>
+    <string name="wc_simulated_content_description">Simulated value, not a sensor measurement</string>
+    <string name="wc_loading">Loading</string>
+    <string name="wc_retry">Try again</string>
+</resources>
